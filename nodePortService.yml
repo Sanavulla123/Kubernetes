@@ -1,0 +1,16 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: cluster-ip-service
+
+spec:
+  ports:
+  - port: 80		#service port maps to container port(cluster IP: service port)
+    targetPort: 80   #container port
+
+  selector:
+    name: deployment	#Apply this service to any manifest which has the specific labels
+
+  type: NodePort	#Specifies the service configuration i.e., Node Port
+
+

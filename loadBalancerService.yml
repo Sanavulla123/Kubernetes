@@ -1,0 +1,14 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: load-balancer-service
+
+spec:
+  ports:
+  - port: 80
+    targetPort: 80
+
+  selector:
+    name: deployment
+
+  type: LoadBalancer

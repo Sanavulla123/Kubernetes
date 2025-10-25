@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-pod
+
+spec:
+  containers:
+  - name: c1
+    image: ubuntu
+    command: ["/bin/bash", "-c", "while true; do echo 'container c1 is running'; sleep 1000; done"]
+
+    volumeMounts:
+      - name: podvol    #Name of the volume that we have given in volumes in pod
+        mountPath: /tmp/c1dir  #folder or directory inside c1 container to map with pod volume
+
+  - name: c2
+    image: ubuntu
+    command: ["/bin/bash", "-c", "while true; do echo 'container c2 is running'; sleep 1000; done"]
+
+    volumeMounts:
+      - name: podvol   #Name of the volume that we have given in volumes in pod
+        mountPath: /tmp/c2dir   #folder or directory inside c2 container to map with pod volume
+ 
+  volumes:
+    - name: podvol  #Name of the volume that we have given
+      emptyDir: {}  #Type of the volume

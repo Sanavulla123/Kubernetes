@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: myinitpod
+
+spec:
+  initContainers:
+  - name: c1
+    image: ubuntu
+    command: ["/bin/bash", "-c", "echo 'Hello_Sai' > /tmp/c1Dir/saifile; sleep 20"]
+
+    volumeMounts:
+      - name: myvolume
+        mountPath: "/tmp/c1Dir"
+
+  containers:
+  - name: c2
+    image: ubuntu
+    command: ["/bin/bash", "-c", "sleep infinity"]
+
+    volumeMounts:
+      - name: myvolume
+        mountPath: "/tmp/c2Dir"
+
+  volumes:
+    - name: myvolume
+      emptyDir: {}

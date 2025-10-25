@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mypod
+
+spec:
+  containers:
+  - name: c01
+    image: ubuntu
+    command: ["/bin/bash", "-c", "while true; do echo 'container c01 is running'; sleep 1000; done"]
+
+    volumeMounts:
+      - mountPath: "/tmp/contDir" #folder or directory inside c01 container to map to host volume
+        name: hostvolume    #hostPath volume name(hostPath volume name and this name should match) 
+
+  volumes:
+    - name: hostvolume  #hostPath volume name
+      hostPath:
+        path: "/tmp/hostDir"  #hostPath volume directory on host/node.

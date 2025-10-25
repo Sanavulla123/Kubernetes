@@ -1,0 +1,17 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: mycronjob
+
+spec:
+  schedule: "* * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: mycont
+            image: ubuntu
+            command: ["/bin/bash", "-c", "echo Hello-Sai; sleep 10"]
+
+          restartPolicy: Never
